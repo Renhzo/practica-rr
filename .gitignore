@@ -1,0 +1,13 @@
+# RStudio / R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Rapp.history
+*.Rproj.user
+
+# Salida regenerable
+resultados/
+
+# Sistema
+.DS_Store
