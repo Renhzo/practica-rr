@@ -1,1 +1,99 @@
-# practica-rr
+# Horas de práctica con R y puntaje en estadística
+
+Práctica calificada · Sistematización y Métodos Estadísticos · UPSJB · 2026-II
+
+**Autor:** `<APELLIDOS Y NOMBRES>` (@usuario) · Trabajo individual
+
+## 1. Propósito
+
+Explorar si las horas semanales de práctica con R se asocian con el puntaje obtenido en una evaluación de estadística (escala 0–20), mediante una correlación de Pearson, de forma reproducible desde un clon nuevo del repositorio.
+
+## 2. Procedencia de los datos
+
+Los datos son **simulados** (11 estudiantes ficticios, entregados en la consigna de la práctica). No corresponden a personas reales. El archivo original se conserva sin modificar en `datos/practica.csv`.
+
+| Variable | Descripción |
+|---|---|
+| `id` | Identificador único del registro (E01–E11) |
+| `horas` | Horas semanales de práctica con R (≥ 0) |
+| `puntaje` | Puntaje de la evaluación (0–20) |
+
+## 3. Estructura del proyecto
+
+```
+practica-r/
+├── practica-r.Rproj    # proyecto de RStudio
+├── analisis.R          # script del análisis
+├── datos/
+│   └── practica.csv    # datos originales (no se modifican)
+├── resultados/         # se regenera al ejecutar el script (ignorada por Git)
+│   ├── resumen.csv
+│   ├── dispersion.png
+│   ├── correlacion.txt
+│   └── sesion.txt
+├── README.md
+└── .gitignore
+```
+
+## 4. Manejo de datos faltantes
+
+El registro **E11** tiene `puntaje = NA`. Como la correlación requiere pares completos, se excluye (análisis de casos completos / *listwise*). Se reciben **11** registros y se analizan **10**. No se imputó ningún valor.
+
+## 5. Requisitos
+
+- R (≥ 4.0) y RStudio. Solo se usa R base (sin paquetes adicionales).
+- Git instalado y accesible desde RStudio (`git --version`).
+
+## 6. Pasos para reproducir
+
+1. Clonar el repositorio: `File > New Project > Version Control > Git`.
+2. Abrir `practica-r.Rproj` (el directorio de trabajo debe ser la raíz del proyecto).
+3. Reiniciar la sesión de R (`Session > Restart R`) para partir limpio.
+4. En la consola: `source("analisis.R")`.
+5. Comprobar que existen los cuatro archivos en `resultados/`.
+
+## 7. Resultados e interpretación estadística
+
+> Valores a confirmar con la ejecución real en R (ver sección 9).
+
+| Variable | n | Media | DE muestral |
+|---|---|---|---|
+| horas | 10 | 5,50 | 3,03 |
+| puntaje | 10 | 15,30 | 2,75 |
+
+Correlación de Pearson bilateral (α = 0,05): **n = 10, r = 0,941, t = 7,83 (gl = 8), p ≈ 5,08 × 10⁻⁵, IC 95 % [0,762; 0,986]**.
+
+- **Forma:** el diagrama de dispersión muestra una relación aproximadamente lineal y creciente, sin valores atípicos evidentes.
+- **Dirección:** positiva; a más horas de práctica, tienden a observarse puntajes más altos.
+- **Magnitud:** muy fuerte (r ≈ 0,94; r² ≈ 0,88). El IC es amplio (0,76–0,99) por el tamaño de muestra pequeño.
+- **Decisión:** p < 0,05, se rechaza H₀ (ρ = 0).
+- **Alcance:** n = 10 datos simulados, diseño observacional y transversal. Muestra **asociación, no causalidad**; no se controlan variables como el nivel previo o la motivación, y no se puede generalizar a otras poblaciones.
+
+## 8. Respuestas individuales
+
+### Autor: `<NOMBRE>`
+
+1. *(Redactar con sus propias palabras.)* Pistas: datos + script + versión de R/sesión + estructura relativa de rutas + commit exacto; con datos nuevos: mismo formato de columnas, mismas verificaciones de rango, volver a ejecutar y reinterpretar.
+2. *(Redactar.)* Pistas: commit = registro local de cambios; pull request = propuesta de integrar una rama en `main` con revisión; ejemplo concreto de problema detectado (ruta absoluta, falta de `dir.create`, carpeta no ignorada).
+
+## 9. Verificación
+
+| Dato | Registro |
+|---|---|
+| Activación de Git verificada por / cómo | `<nombre>`: Tools > Global Options > Git/SVN y `git --version` |
+| Versión de Git | |
+| Rama activa | |
+| Evidencia (captura) | `evidencia/...` |
+
+Reproducción desde clon nuevo:
+
+- Commit ejecutado: `<HASH>`
+- Commit final entregado: `<HASH>`
+- n obtenido: `<n>` · r obtenido: `<r>`
+
+## 10. Colaboración
+
+- Pull request 1 (rama `analisis`): `<URL>`
+- Pull request 2 (rama `documentacion`): `<URL>`
+- Trabajo individual: las dos ramas y los dos pull requests los realizó el mismo autor. Cada pull request fue revisado por el propio autor (autorrevisión) tras un tiempo de descanso, y se dejó un comentario técnico en cada uno.
+- Observaciones de revisión y cómo se atendieron: `<completar>`
