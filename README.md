@@ -71,29 +71,29 @@ Correlación de Pearson bilateral (α = 0,05): **n = 10, r = 0,941, t = 7,83 (gl
 
 ## 8. Respuestas individuales
 
-### Autor: `<NOMBRE>`
+### Autor: `Renzo Rojas`
 
-1. *(Redactar con sus propias palabras.)* Pistas: datos + script + versión de R/sesión + estructura relativa de rutas + commit exacto; con datos nuevos: mismo formato de columnas, mismas verificaciones de rango, volver a ejecutar y reinterpretar.
-2. *(Redactar.)* Pistas: commit = registro local de cambios; pull request = propuesta de integrar una rama en `main` con revisión; ejemplo concreto de problema detectado (ruta absoluta, falta de `dir.create`, carpeta no ignorada).
+1. Para reproducir el análisis se necesitan los datos, el script, la versión de R (4.6.2), las rutas relativas y el commit exacto. Con datos nuevos se debe mantener el formato de columnas, verificar los rangos, ejecutar de nuevo y reinterpretar.
+
+2. Un commit es un registro local de cambios. Un pull request propone integrar una rama en main y permite revisarla antes. Por ejemplo, la revisión puede detectar una ruta absoluta que impediría ejecutar el script en otro equipo.
 
 ## 9. Verificación
 
 | Dato | Registro |
 |---|---|
-| Activación de Git verificada por / cómo | `<nombre>`: Tools > Global Options > Git/SVN y `git --version` |
-| Versión de Git | |
-| Rama activa | |
-| Evidencia (captura) | `evidencia/...` |
+| Activación de Git verificada por / cómo | Renzo Rojas: Tools > Global Options > Git/SVN y `git --version` |
+| Versión de Git | 2.43.0 |
+| Rama activa | main |
+| Evidencia (captura) | `clon.jpg` |
 
 Reproducción desde clon nuevo:
 
-- Commit ejecutado: `<HASH>`
-- Commit final entregado: `<HASH>`
-- n obtenido: `<n>` · r obtenido: `<r>`
-
+- Commit ejecutado: `d15b60b`
+- Commit final entregado: último commit de `main`
+- n obtenido: `10` · r obtenido: `0.941`
 ## 10. Colaboración
 
-- Pull request 1 (rama `analisis`): `<URL>`
-- Pull request 2 (rama `documentacion`): `<URL>`
-- Trabajo individual: las dos ramas y los dos pull requests los realizó el mismo autor. Cada pull request fue revisado por el propio autor (autorrevisión) tras un tiempo de descanso, y se dejó un comentario técnico en cada uno.
-- Observaciones de revisión y cómo se atendieron: `<completar>`
+- Pull request 1 (rama `analisis`): https://github.com/Renhzo/practica-rr/pull/1
+- Pull request 2 (rama `documentacion`): https://github.com/Renhzo/practica-rr/pull/2
+- Trabajo individual: las dos ramas y los dos pull requests los realizó el mismo autor. Cada pull request fue revisado por el propio autor antes del merge y se dejó un comentario en cada uno.
+- Observaciones de revisión y cómo se atendieron: la revisión no generó cambios en el código ni en la documentación.
