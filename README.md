@@ -84,7 +84,7 @@ Correlación de Pearson bilateral (α = 0,05): **n = 10, r = 0,941, t = 7,83 (gl
 | Activación de Git verificada por / cómo | Renzo Rojas: Tools > Global Options > Git/SVN y `git --version` |
 | Versión de Git | 2.43.0 |
 | Rama activa | main |
-| Evidencia (captura) | `clon.jpg` |
+| Evidencia (captura) | `evidencia/clon.jpg` |
 
 Reproducción desde clon nuevo:
 
